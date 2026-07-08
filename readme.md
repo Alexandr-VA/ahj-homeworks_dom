@@ -1,6 +1,6 @@
 # Игра «Поймай гнома»
 
-[![Build and Deploy](https://github.com/<Alexandr-VA>/<ahj-homeworks_dom>/actions/workflows/deploy.yml/badge.svg)](https://github.com/<Alexandr-VA>/<ahj-homeworks_dom>/actions/workflows/deploy.yml)
+[![Build and Deploy](https://github.com/alexandr-va/ahj-homeworks_dom/actions/workflows/deploy.yml/badge.svg)](https://github.com/alexandr-va/ahj-homeworks_dom/actions/workflows/deploy.yml)
 
 Ссылка на GitHub Pages: [https://<Alexandr-VA>.github.io/<ahj-homeworks_dom>/](https://<Alexandr-VA>.github.io/<ahj-homeworks_dom>/)
 
