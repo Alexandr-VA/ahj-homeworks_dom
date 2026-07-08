@@ -9,22 +9,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4          # Обновлено с v3 до v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4        # Обновлено с v3 до v4
         with:
           node-version: 18
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install 
+        run: npm install
 
       - name: Build project
         run: npm run build
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v1
+        uses: actions/upload-pages-artifact@v3   # Обновлено, теперь использует v3
         with:
           path: ./dist
 
@@ -40,4 +40,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v1
+        uses: actions/deploy-pages@v4      # Обновлено с v1 до v4 (рекомендуемая версия)
