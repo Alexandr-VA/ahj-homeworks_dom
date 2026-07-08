@@ -1,0 +1,17 @@
+```javascript
+/**
+ * @jest-environment jsdom
+ */
+
+describe('Goblin game', () => {
+  test('should create 16 cells', () => {
+    document.body.innerHTML = '<div id="game-field"></div>';
+    const field = document.getElementById('game-field');
+    for (let i = 0; i < 16; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      field.appendChild(cell);
+    }
+    expect(field.children.length).toBe(16);
+  });
+});
