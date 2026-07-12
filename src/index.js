@@ -6,19 +6,18 @@ const SIZE = 4;
 let cells = [];
 let currentCell = null;
 let goblin = null;
+let intervalId = null; // сохраняем идентификатор интервала
 
-// Создание игрового поля 4x4
 function createField() {
   for (let i = 0; i < SIZE * SIZE; i++) {
     const cell = document.createElement('div');
     cell.className = 'cell';
     cell.dataset.index = i;
-    field.appendChild(cell);
+    field.append(cell); // заменили appendChild на append
     cells.push(cell);
   }
 }
 
-// Создание персонажа (один раз)
 function createGoblin() {
   const img = document.createElement('img');
   img.src = goblinImg;
@@ -27,7 +26,6 @@ function createGoblin() {
   return img;
 }
 
-// Поместить гнома в случайную ячейку (не ту же, где он сейчас)
 function placeGoblin() {
   if (!goblin) {
     goblin = createGoblin();
@@ -39,18 +37,25 @@ function placeGoblin() {
   } while (currentCell !== null && newIndex === currentCell.dataset.index);
 
   const newCell = cells[newIndex];
-  newCell.appendChild(goblin); // перемещает существующий узел, если он уже был в другом родителе
+  newCell.append(goblin); // автоматически удаляет из предыдущего родителя
   currentCell = newCell;
 }
 
-// Инициализация игры
 function initGame() {
   createField();
   placeGoblin();
 
-  // Перемещение каждые 1.2 секунды
-  setInterval(placeGoblin, 1200);
+  // Сохраняем идентификатор интервала
+  intervalId = setInterval(placeGoblin, 1200);
+
+  // Очищаем интервал при закрытии страницы (для профилактики)
+  window.addEventListener('beforeunload', () => {
+    if (intervalId) {
+      clearInterval(intervalId);
+      intervalId = null;
+    }
+  });
+
 }
 
-// Запуск после загрузки DOM
 document.addEventListener('DOMContentLoaded', initGame);
